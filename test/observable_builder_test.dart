@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:teste_builders/controllers/change_state.dart';
 
 void main() {
   group('Should test ObservableBuilder', () {
@@ -39,5 +40,14 @@ class __CounterWidgetState extends State<_CounterWidget> {
         ElevatedButton(key: const Key(incrementButtonKey), onPressed: () {}, child: const Text('Incrementar')),
       ],
     );
+  }
+}
+
+class _ObservableCounter extends ChangeState {
+  int count = 0;
+
+  void increment() {
+    count++;
+    notifyCallback();
   }
 }
