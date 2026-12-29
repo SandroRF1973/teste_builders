@@ -2,13 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('Shoould test ObservableBuilder', () {
-    test('Should test increment Widget', () {
-      // Add your test implementation here
-      // Mais comentários podem ser adicionados para explicar o que está sendo testado
+  group('Should test ObservableBuilder', () {
+    testWidgets('Should test increment Widget', (widgetTests) async {
+      await widgetTests.pumpWidget(const MaterialApp(home: _CounterWidget()));
+      final findText = find.text('Valor do counter: 0');
+      final findButton = find.byKey(const Key(incrementButtonKey));
+
+      expect(findText, findsOneWidget);
+      expect(findButton, findsOneWidget);
+
+      await widgetTests.tap(findButton);
+      await widgetTests.pump();
+
+      final nextCounterText = find.text('Valor do counter: 1');
+
+      expect(nextCounterText, findsOneWidget);
     });
   });
 }
+
+const incrementButtonKey = 'increment_key';
 
 class _CounterWidget extends StatefulWidget {
   const _CounterWidget({super.key});
@@ -20,6 +33,11 @@ class _CounterWidget extends StatefulWidget {
 class __CounterWidgetState extends State<_CounterWidget> {
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Column(
+      children: [
+        Text('Valor do counter: 0'),
+        ElevatedButton(key: const Key(incrementButtonKey), onPressed: () {}, child: const Text('Incrementar')),
+      ],
+    );
   }
 }
