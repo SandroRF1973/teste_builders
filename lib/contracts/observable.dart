@@ -1,4 +1,3 @@
-abstract class Observable {
-  void addListener(void Function() callback);
-  void removeListener(void Function() callback);
-}
+import 'package:flutter/foundation.dart';
+
+abstract class Observable implements Listenable {}

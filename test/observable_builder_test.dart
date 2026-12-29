@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:teste_builders/builders/observable_builder.dart';
 import 'package:teste_builders/controllers/change_state.dart';
 
 void main() {
@@ -25,19 +26,30 @@ void main() {
 const incrementButtonKey = 'increment_key';
 
 class _CounterWidget extends StatefulWidget {
-  const _CounterWidget({super.key});
+  const _CounterWidget();
 
   @override
   State<_CounterWidget> createState() => __CounterWidgetState();
 }
 
 class __CounterWidgetState extends State<_CounterWidget> {
+  final _counter = _ObservableCounter();
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('Valor do counter: 0'),
-        ElevatedButton(key: const Key(incrementButtonKey), onPressed: () {}, child: const Text('Incrementar')),
+        ObservableBuilder(
+          observable: _counter,
+          builder: (context, child) => Text('Valor do counter: ${_counter.count}'),
+        ),
+        ElevatedButton(
+          key: const Key(incrementButtonKey),
+          onPressed: () {
+            _counter.increment();
+          },
+          child: const Text('Incrementar'),
+        ),
       ],
     );
   }
